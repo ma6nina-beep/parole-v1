@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: rgb(183, 190, 198);
+}
+.couverture {
+    margin: 0;
+    width: 100%;
+    position: absolute;
+    top: 1%;
+    animation: couverture 2s forwards;
+}
+@keyframes couverture {
+	0% {
+		opacity: 0;
+	}
+	
+	100% {
+		opacity: 1;
+	}
+}
+.profile {
+    margin: 0;
+    position: absolute;
+    top: 18%;
+    left: 10%;
+    width: 40%;
+    animation: profile 1s forwards;
+}
+@keyframes profile {
+	0% {
+		opacity: 0;
+        width: 20%;
+	}
+	
+	100% {
+		opacity: 1;
+        width: 40%;
+	}
+}
+.nom {
+    width: 100%;
+    position: absolute;
+    top: 30%;
+}
+.corp {
+    position: absolute;
+    width: 100%;
+    top: 40%;
+}
+.carre {
+    position: absolute;
+    top: 45%;
+    left: 5%;
+    background: rgb(181, 179, 179);
+    width: 90%;
+    height: 50%;
+    border-radius: 20px;
+    outline: 4px solid white;
+    animation: carre 2s forwards;
+    font-size: 25px;
+    text-align: center;
+    padding-top: 15px;
+    text-decoration: underline;
+    color: red;
+}
+@keyframes carre {
+	0% {
+		opacity: 0;
+        
+	}
+	
+	100% {
+		opacity: 1;
+	}
+}
+</style>
+
+</head>
+<body>
+    <img class="couverture" src="couverture.png">
+    <img class="profile" src="profil.png">
+    <img class="nom" src="nom.png">
+<div class="carre">
+    
+</div>
+<img class="corp" src="corp.png">
+
+</body>
+</html>

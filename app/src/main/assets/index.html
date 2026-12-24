@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fandraisana</title>
+<meta name="claude:search" content="Pejy fandraisana (accueil) amin'ny teny malagasy misy lohateny misy bubble mihetsika, daty sy fidirana. Loko volontsôkôlà sy krema, soratra kanto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --card-bg: #ffffff;
+    --accent: #6b4226;
+    --accent-rgb: 107, 66, 38;
+    --accent-light: #9c6b46;
+    --text: #2e2418;
+  }
+  * { box-sizing: border-box; }
+  button {
+    outline: none;
+  }
+  button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.25);
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  header {
+    width: 100%;
+    background: transparent;
+    color: #fff;
+    padding: 28px 20px 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+  .header-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--accent);
+    background-size: cover;
+    background-position: center;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  header .logo {
+    width: 80px;
+    height: 80px;
+    color: #f6f3ec;
+  }
+  header h1.site-title {
+    margin: 0;
+    text-align: center;
+    font-family: 'Pinyon Script', cursive;
+    font-size: clamp(1.8rem, 7vw, 3rem);
+    font-style: normal;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    color: #f6f3ec;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    line-height: 1;
+    width: 90%;
+    max-width: 90%;
+    position: relative;
+    z-index: 1;
+  }
+  #today-date {
+    transition: filter 0.45s ease, opacity 0.45s ease;
+  }
+  body.profil-open #today-date {
+    filter: blur(2.5px);
+    opacity: 0.9;
+  }
+  .andro-lehibe {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.4em;
+    font-weight: normal;
+    display: inline-block;
+    color: #7ec8e3;
+    animation: hetsika-x 3s ease-in-out infinite;
+  }
+  .bubbles {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .bubbles span {
+    position: absolute;
+    bottom: -40px;
+    display: block;
+    width: 16px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    animation: miakatra 8s linear infinite;
+  }
+  .bubbles span:nth-child(1) { left: 5%; width: 14px; height: 14px; animation-duration: 7s; animation-delay: 0s; }
+  .bubbles span:nth-child(2) { left: 15%; width: 22px; height: 22px; animation-duration: 9s; animation-delay: 1s; }
+  .bubbles span:nth-child(3) { left: 28%; width: 10px; height: 10px; animation-duration: 6s; animation-delay: 2s; }
+  .bubbles span:nth-child(4) { left: 40%; width: 18px; height: 18px; animation-duration: 10s; animation-delay: 0.5s; }
+  .bubbles span:nth-child(5) { left: 52%; width: 12px; height: 12px; animation-duration: 7.5s; animation-delay: 3s; }
+  .bubbles span:nth-child(6) { left: 63%; width: 20px; height: 20px; animation-duration: 8.5s; animation-delay: 1.5s; }
+  .bubbles span:nth-child(7) { left: 74%; width: 14px; height: 14px; animation-duration: 6.5s; animation-delay: 2.5s; }
+  .bubbles span:nth-child(8) { left: 84%; width: 24px; height: 24px; animation-duration: 11s; animation-delay: 0.8s; }
+  .bubbles span:nth-child(9) { left: 92%; width: 10px; height: 10px; animation-duration: 7s; animation-delay: 4s; }
+  .bubbles span:nth-child(10) { left: 70%; width: 16px; height: 16px; animation-duration: 9.5s; animation-delay: 3.5s; }
+  .bubbles span:nth-child(11) { left: 3%; width: 12px; height: 12px; animation-duration: 8s; animation-delay: 2s; }
+  .bubbles span:nth-child(12) { left: 20%; width: 18px; height: 18px; animation-duration: 6.8s; animation-delay: 4.2s; }
+  .bubbles span:nth-child(13) { left: 35%; width: 9px; height: 9px; animation-duration: 10.5s; animation-delay: 1.2s; }
+  .bubbles span:nth-child(14) { left: 46%; width: 20px; height: 20px; animation-duration: 7.2s; animation-delay: 3.8s; }
+  .bubbles span:nth-child(15) { left: 58%; width: 13px; height: 13px; animation-duration: 9s; animation-delay: 0.3s; }
+  .bubbles span:nth-child(16) { left: 67%; width: 26px; height: 26px; animation-duration: 11.5s; animation-delay: 2.8s; }
+  .bubbles span:nth-child(17) { left: 78%; width: 11px; height: 11px; animation-duration: 6.2s; animation-delay: 4.5s; }
+  .bubbles span:nth-child(18) { left: 88%; width: 17px; height: 17px; animation-duration: 8.8s; animation-delay: 1.8s; }
+  .bubbles span:nth-child(19) { left: 96%; width: 15px; height: 15px; animation-duration: 7.8s; animation-delay: 3.2s; }
+  .bubbles span:nth-child(20) { left: 10%; width: 21px; height: 21px; animation-duration: 10s; animation-delay: 0.6s; }
+  @keyframes miakatra {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    10% { opacity: 0.7; }
+    100% { transform: translateY(-320px) scale(0.6); opacity: 0; }
+  }
+  @keyframes hetsika-x {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(8px); }
+  }
+  .daty-feno {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    display: inline-block;
+    padding-top: 10px;
+    border-top: 1px solid rgba(246, 243, 236, 0.5);
+  }
+  .andro-wrap {
+    position: relative;
+    display: inline-block;
+  }
+  .anio-label {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 0.8em;
+    letter-spacing: 1px;
+    text-transform: none;
+    color: #ff8c00;
+    position: absolute;
+    right: 0;
+    top: -0.4em;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 16px;
+    padding-bottom: 0;
+    position: relative;
+    z-index: 2;
+    background-image: linear-gradient(to bottom, rgba(246,243,236,0) 0%, rgba(236,227,211,0.2) 15%, rgba(246,243,236,0.5) 32%, rgba(246,243,236,0.85) 50%, rgba(246,243,236,0.9) 70%, rgba(246,243,236,0.88) 100%), url('fond.jpg');
+    background-size: cover;
+    background-position: top center;
+    background-repeat: no-repeat;
+  }
+
+  .container {
+    text-align: center;
+    max-width: 340px;
+    width: 100%;
+    margin-top: -52px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 90px;
+  }
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
+  p.sub {
+    margin-top: 0;
+    margin-bottom: 32px;
+    color: #6a5c48;
+    font-size: 1rem;
+  }
+  .verse-card {
+    padding: 0 10px;
+    margin-top: 24px;
+    margin-bottom: 8px;
+    text-align: center;
+    flex: 1;
+    min-height: 140px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .verse-card .verse-teny {
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.6;
+    margin: 0 0 2px;
+    font-size: 0.9rem;
+  }
+  .verse-card .verse-loharano {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin-top: 0;
+  }
+  .links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    position: relative;
+  }
+  .hira-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    max-width: 440px;
+    margin: 55px auto 0;
+    padding: 0 24px;
+  }
+  .hira-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 12px;
+    background: #ffffff;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.12);
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.5rem;
+    color: var(--accent);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .hira-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(var(--accent-rgb), 0.18);
+  }
+  .hira-icon-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.1);
+  }
+  .hira-btn .hira-icon {
+    width: 26px;
+    height: 26px;
+    color: var(--accent-light);
+  }
+  .hira-lyrics-box {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    padding: 24px;
+    background: rgba(246, 243, 236, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: zoom-out;
+  }
+  .hira-lyrics-box.active {
+    display: flex;
+    animation: modal-miseho 0.3s ease-out;
+  }
+  .hira-lyrics-box.closing {
+    animation: modal-mihena 0.25s ease-in forwards;
+  }
+  .hira-lyrics-box .hira-card-inner {
+    max-width: 320px;
+    width: 100%;
+    height: 480px;
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    padding: 32px 26px 20px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(var(--accent-rgb), 0.25);
+    text-align: center;
+    cursor: auto;
+    animation: sary-miditra 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .hira-scroll-area {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .hira-controls-area {
+    flex: 0 0 auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(var(--accent-rgb), 0.12);
+  }
+  .hira-lyrics-box.closing .hira-card-inner {
+    animation: sary-mivoaka 0.25s ease-in forwards;
+  }
+  .hira-lyrics-box .titre {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2.4rem;
+    color: var(--accent);
+    text-shadow: 0 2px 4px rgba(var(--accent-rgb), 0.18);
+    letter-spacing: 0.5px;
+    margin: 0 0 10px;
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+    transform-origin: center;
+  }
+  .titre-divider {
+    flex: 0 0 4px;
+    width: 70px;
+    height: 4px;
+    min-height: 4px;
+    margin: 0 auto 20px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-light), var(--accent));
+    transform: scaleX(0);
+    transform-origin: center;
+    animation: bar-zoom 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s forwards;
+  }
+  @keyframes bar-zoom {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .hira-loko-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.15);
+  }
+  .zoom-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 130px;
+    height: 4px;
+    margin: 0;
+    display: block;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-light), var(--accent));
+    cursor: pointer;
+    outline: none;
+    transition: transform 0.18s ease;
+    transform-origin: center;
+  }
+  .zoom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--accent);
+    box-shadow: 0 2px 6px rgba(var(--accent-rgb), 0.3);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .zoom-slider:active::-webkit-slider-thumb {
+    transform: scale(1.25);
+  }
+  .zoom-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--accent);
+    box-shadow: 0 2px 6px rgba(var(--accent-rgb), 0.3);
+    cursor: pointer;
+  }
+  .zoom-slider::-moz-range-track {
+    background: transparent;
+  }
+  .hira-modal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: 320px;
+    width: 100%;
+  }
+  .hira-nav-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 6px;
+    background: #ffffff;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.12);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .hira-nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(var(--accent-rgb), 0.18);
+  }
+  .hira-nav-btn:active {
+    background: var(--accent);
+    transform: translateY(0);
+    box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.25);
+  }
+  .hira-nav-btn:active .hira-nav-icon-circle {
+    background: rgba(246, 243, 236, 0.25);
+    box-shadow: none;
+  }
+  .hira-nav-btn:active span {
+    color: #f6f3ec;
+  }
+  .hira-nav-icon-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.1);
+  }
+  .hira-nav-btn img {
+    width: 18px;
+    height: 18px;
+  }
+  .hira-nav-btn span {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+  .hira-nav-btn.active {
+    box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.12);
+  }
+  .hira-nav-btn.active .hira-nav-icon-circle {
+    background: rgba(var(--accent-rgb), 0.1);
+    box-shadow: none;
+  }
+  .hira-nav-btn.active span {
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .hira-modal-icon {
+    flex-shrink: 0;
+    width: 90px;
+    height: 90px;
+    color: var(--accent-light);
+    margin-bottom: 6px;
+  }
+  .hira-lyrics-box .tonony {
+    white-space: pre-line;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--text);
+    margin: 0;
+    flex-shrink: 0;
+    transition: font-size 0.18s ease;
+  }
+  @keyframes modal-miseho {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes modal-mihena {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes sary-miditra {
+    0% { opacity: 0; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes sary-mivoaka {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.85); }
+  }
+  .item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    opacity: 0.5;
+    border-radius: 2px;
+  }
+  a.card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1 / 1.1;
+    background: transparent;
+    border: none;
+    border-radius: 18px;
+    text-decoration: none;
+    box-shadow: none;
+    transition: transform 0.15s ease;
+    animation: mitsingevana 3.5s ease-in-out infinite;
+  }
+  .item:nth-child(2) a.card {
+    animation-delay: 0.5s;
+  }
+  .flyout {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(var(--accent-rgb), 0.2);
+    z-index: 11;
+  }
+  .flyout.open {
+    display: flex;
+  }
+  .them-icon-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--accent-rgb), 0.18);
+    background: #ffffff;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .them-icon-btn:hover {
+    transform: scale(1.12);
+  }
+  .them-icon-btn svg {
+    width: 20px;
+    height: 20px;
+    color: var(--accent);
+  }
+  .them-icon-btn img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
+  .flyout.flyout-grid {
+    border-radius: 16px;
+    padding: 12px 14px;
+  }
+  .flyout.flyout-grid.open {
+    display: grid;
+    grid-template-columns: repeat(4, 26px);
+    gap: 12px;
+    justify-items: center;
+    align-items: center;
+  }
+  .flyout.flyout-grid .swatch-btn,
+  .flyout.flyout-grid .icon-swatch-btn {
+    width: 26px;
+    height: 26px;
+  }
+  #them-row.flyout {
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(var(--accent-rgb), 0.2);
+    border-radius: 14px;
+    padding: 14px 14px;
+    gap: 12px;
+  }
+  .them-icon-btn.them-btn {
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+    transition: filter 0.25s ease, transform 0.25s ease;
+  }
+  .them-icon-btn.them-btn:hover {
+    transform: none;
+    opacity: 1;
+  }
+  .them-icon-btn.them-btn.active {
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    transform: translateY(-10px);
+    filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 10px rgba(var(--accent-rgb), 0.5));
+  }
+  @keyframes them-pop {
+    0% { transform: translateY(0) scale(1); }
+    55% { transform: translateY(-16px) scale(1.06); }
+    100% { transform: translateY(-10px) scale(1); }
+  }
+  .them-icon-btn.them-btn {
+    flex: 0 0 auto;
+    width: min(90px, 26vw);
+    height: 160px;
+  }
+  .them-icon-btn.them-btn img {
+    width: min(90px, 26vw);
+    height: 160px;
+    max-height: none;
+    object-fit: fill;
+    border-radius: 0;
+    display: block;
+  }
+  #bg-options-popover.bg-options-popover {
+    padding: 8px 12px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+  }
+  .pal-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+  }
+  .pal-icon {
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+  }
+  .pal-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+  .pal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 40px);
+    gap: 10px;
+    justify-items: center;
+    align-items: center;
+  }
+  .pal-grid .swatch-btn,
+  .pal-grid .icon-swatch-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  .pal-grid .icon-swatch-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+  .pal-them {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 12px 4px 4px;
+  }
+  .pal-collapse {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    transition: max-height 0.45s ease, opacity 0.35s ease, padding 0.45s ease;
+  }
+  .pal-collapse.open {
+    max-height: 280px;
+    opacity: 1;
+    padding-bottom: 10px;
+  }
+  .pal-collapse .pal-them {
+    padding: 24px 4px 6px;
+  }
+  #pal-header, #pal-body {
+    opacity: 1;
+    transition: max-height 0.25s ease, padding 0.25s ease;
+  }
+  .pal-collapse.open .pal-grid > * {
+    animation: loko-miseho 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+  .pal-collapse.open .pal-grid > :nth-child(1) { animation-delay: 0ms; }
+  .pal-collapse.open .pal-grid > :nth-child(2) { animation-delay: 40ms; }
+  .pal-collapse.open .pal-grid > :nth-child(3) { animation-delay: 80ms; }
+  .pal-collapse.open .pal-grid > :nth-child(4) { animation-delay: 120ms; }
+  .pal-collapse.open .pal-grid > :nth-child(5) { animation-delay: 160ms; }
+  .pal-collapse.open .pal-grid > :nth-child(6) { animation-delay: 200ms; }
+  .pal-collapse.open .pal-grid > :nth-child(7) { animation-delay: 240ms; }
+  .pal-collapse.open .pal-grid > :nth-child(8) { animation-delay: 280ms; }
+  .pal-collapse.open .pal-grid > :nth-child(9) { animation-delay: 320ms; }
+  .pal-collapse.open .pal-grid > :nth-child(10) { animation-delay: 360ms; }
+  .pal-collapse.open .pal-grid > :nth-child(11) { animation-delay: 400ms; }
+  .pal-collapse.open .pal-grid > :nth-child(12) { animation-delay: 440ms; }
+  .pal-collapse.open .pal-grid > :nth-child(13) { animation-delay: 480ms; }
+  .pal-collapse.open .pal-grid > :nth-child(14) { animation-delay: 520ms; }
+  .pal-collapse.open .pal-grid > :nth-child(15) { animation-delay: 560ms; }
+  .pal-collapse.open .pal-grid > :nth-child(16) { animation-delay: 600ms; }
+  @keyframes loko-miseho {
+    0% { opacity: 0; transform: scale(0) rotate(-120deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  .pal-stage {
+    position: relative;
+    width: 220px;
+    height: 210px;
+  }
+  .pal-stage .pal-collapse,
+  .pal-stage .pal-collapse.open {
+    position: absolute;
+    inset: 0;
+    max-height: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+  .pal-stage .pal-collapse {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .pal-stage .pal-collapse.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .pal-collapse.open .pal-them > .them-btn {
+    animation: sary-tonga 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+  .pal-collapse.open .pal-them > .them-btn:nth-child(1) { animation-delay: 0s; }
+  .pal-collapse.open .pal-them > .them-btn:nth-child(2) { animation-delay: 0.15s; }
+  .pal-them { gap: 18px; align-items: flex-end; }
+  .them-group { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 150px; }
+  .them-label {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.6rem;
+    line-height: 1;
+    letter-spacing: 0.5px;
+    font-style: normal;
+    color: var(--accent);
+    padding-bottom: 8px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid rgba(var(--accent-rgb), 0.35);
+    position: relative;
+    top: -18px;
+  }
+  .them-group-row { display: flex; gap: 8px; align-items: flex-end; }
+  .pal-them .them-icon-btn.them-btn,
+  .pal-them .them-icon-btn.them-btn img {
+    width: min(60px, 17vw);
+    height: 107px;
+  }
+  .pal-collapse.open .them-group .them-btn {
+    animation: sary-tonga 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+  .pal-collapse.open .them-group .them-btn:nth-child(2) { animation-delay: 0.15s; }
+  /* Solo vonjimaika raha tsy hita ny sary PNG: loko samihafa ho an'ny 4 */
+  .them-btn.no-img {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+  }
+  .them-btn.no-img::after {
+    content: attr(title);
+    width: 100%;
+    padding: 6px 2px;
+    font-family: 'Georgia', serif;
+    font-size: 0.62rem;
+    line-height: 1.2;
+    color: #fff;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 0 0 10px 10px;
+  }
+  .them-btn.no-img[data-kind="fihirana"][data-them="1"] { background: linear-gradient(160deg, #e0b95a, #7a5a1a); }
+  .them-btn.no-img[data-kind="fihirana"][data-them="2"] { background: linear-gradient(160deg, #4fc0b9, #16514f); }
+  .them-btn.no-img[data-kind="baiboly"][data-them="1"] { background: linear-gradient(160deg, #c9566a, #5a1a28); }
+  .them-btn.no-img[data-kind="baiboly"][data-them="2"] { background: linear-gradient(160deg, #6f7fe0, #222a66); }
+  @keyframes sary-tonga {
+    from { opacity: 0; transform: translateY(70px) scale(0.5) rotate(-8deg); }
+  }
+  .tools-row {
+    justify-content: center;
+    gap: 10px;
+  }
+  .tool-toggle.open {
+    background: rgba(var(--accent-rgb), 0.12);
+  }
+  .them-btn.active {
+    background: rgba(var(--accent-rgb), 0.15);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  @keyframes mitsingevana {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  a.card:hover {
+    transform: translateY(-6px);
+  }
+  .item .label {
+    color: var(--text);
+    font-size: clamp(0.9rem, 4vw, 1.2rem);
+    font-weight: bold;
+  }
+  a.card .icon {
+    width: 100%;
+    height: 100%;
+    color: var(--accent);
+    object-fit: contain;
+  }
+  a.card .icon-baiboly {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  /* Solo vonjimaika raha tsy hita ny sary PNG */
+  a.card.no-img {
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+  a.card.no-img::after {
+    content: attr(data-label);
+    font-family: 'Pinyon Script', cursive;
+    font-size: clamp(1.8rem, 9vw, 2.6rem);
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  }
+  .item:nth-child(1) a.card.no-img { background: linear-gradient(160deg, #c9566a, #5a1a28); }
+  .item:nth-child(2) a.card.no-img { background: linear-gradient(160deg, #e0b95a, #7a5a1a); }
+
+  .icons-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    padding: 10px 0 calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  .share-standalone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.15);
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .share-divider {
+    width: 1px;
+    align-self: stretch;
+    background: rgba(var(--accent-rgb), 0.25);
+  }
+  .share-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .settings-wrap {
+    text-align: center;
+    padding: 20px 0 0;
+  }
+  .settings-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.15);
+    color: var(--accent);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .settings-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  .settings-btn:hover {
+    background: var(--accent);
+    color: #fff;
+    transform: rotate(45deg);
+  }
+  .settings-anchor {
+    position: relative;
+  }
+  .bg-options-popover {
+    display: none;
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(var(--accent-rgb), 0.2);
+    padding: 6px 4px;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 10;
+  }
+  .bg-options-popover.active {
+    display: flex;
+  }
+  .bg-option-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+  }
+  .bg-option-btn:hover {
+    background: rgba(var(--accent-rgb), 0.08);
+  }
+  .bg-option-btn svg {
+    width: 18px;
+    height: 18px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .swatch-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 10px;
+  }
+  .swatch-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--accent-rgb), 0.18);
+    padding: 0;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  .swatch-btn:hover {
+    transform: scale(1.15);
+  }
+  .icon-swatch-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--accent-rgb), 0.18);
+    padding: 0;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: var(--accent);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  .icon-swatch-btn:hover {
+    transform: scale(1.15);
+  }
+  .icon-swatch-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+  .popover-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .popover-label {
+    font-size: 0.7rem;
+    font-style: italic;
+    color: var(--accent-light);
+    padding: 4px 10px 0;
+  }
+  .popover-divider {
+    height: 1px;
+    background: rgba(var(--accent-rgb), 0.12);
+    margin: 2px 6px;
+  }
+  .qr-share-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    padding: 20px 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.12);
+    max-width: 360px;
+    margin: 0 auto;
+  }
+  .share-tag {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-style: italic;
+    text-align: center;
+    cursor: pointer;
+  }
+  .qr-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(246, 243, 236, 0.3);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1101;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .qr-modal.active {
+    display: flex;
+    animation: modal-miseho 0.3s ease-out;
+  }
+  .qr-modal.closing {
+    animation: modal-mihena 0.25s ease-in forwards;
+  }
+  .qr-modal.closing .qr-modal-img {
+    animation: sary-mivoaka 0.25s ease-in forwards;
+  }
+  .qr-modal-img {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1 / 1;
+    background: #fff;
+    border-radius: 16px;
+    object-fit: contain;
+    padding: 20px;
+    animation: sary-miditra 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes modal-miseho {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes modal-mihena {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes sary-miditra {
+    0% { opacity: 0; transform: scale(0.7); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes sary-mivoaka {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.7); }
+  }
+  .qr-code {
+    display: block;
+    margin-top: -10px;
+    margin-bottom: 6px;
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    box-shadow: 0 6px 16px rgba(var(--accent-rgb), 0.15);
+    border-radius: 8px;
+  }
+
+
+  /* ---------- PROFIL ---------- */
+  /* ===== Page profil (style Facebook) — superposée à l'accueil ===== */
+  #profil-page {
+    --muted: #8a7a63;
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  #profil-page.active { display: block; animation: pf-miditra 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  #profil-page.closing { animation: pf-mivoaka 0.3s ease-in forwards; pointer-events: none; }
+  @keyframes pf-miditra {
+    from { opacity: 0; transform: translateY(60px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes pf-mivoaka {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(60px) scale(0.96); }
+  }
+  @keyframes pf-pop {
+    0% { opacity: 0; transform: scale(0.4); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes pf-zoom {
+    from { transform: scale(1.15); }
+    to { transform: scale(1); }
+  }
+  @keyframes pf-tonga {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #profil-page.active .cover { animation: pf-zoom 1s ease-out; }
+  #profil-page.active .avatar { animation: pf-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s backwards; }
+  #profil-page.active .identity { animation: pf-tonga 0.5s ease-out 0.35s backwards; }
+  #profil-page.active .tabs { animation: pf-tonga 0.5s ease-out 0.45s backwards; }
+  #profil-page.active .content { animation: pf-tonga 0.5s ease-out 0.55s backwards; }
+  #profil-page .page { min-height: 100%; }
+
+  #profil-page button { font-family: inherit; outline: none; }
+  #profil-page button:focus-visible, #profil-page a:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.25);
+  }
+  #profil-page .page {
+    max-width: 940px;
+    margin: 0 auto;
+    background: #ffffff;
+    min-height: 100%;
+    box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.08);
+  }
+  #profil-page /* Couverture */
+  .cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 6;
+    min-height: 150px;
+    background:
+      linear-gradient(135deg, rgba(var(--accent-rgb), 0.9), rgba(156, 107, 70, 0.75) 60%, rgba(236, 227, 211, 0.9));
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+  }
+  #profil-page .cover .bubbles { position: absolute; inset: 0; pointer-events: none; }
+  #profil-page .cover .bubbles span {
+    position: absolute;
+    bottom: -30px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.22);
+    animation: pf-miakatra 9s linear infinite;
+  }
+  #profil-page .cover .bubbles span:nth-child(1) { left: 8%; width: 14px; height: 14px; animation-duration: 8s; }
+  #profil-page .cover .bubbles span:nth-child(2) { left: 24%; width: 22px; height: 22px; animation-duration: 11s; animation-delay: 1.5s; }
+  #profil-page .cover .bubbles span:nth-child(3) { left: 41%; width: 10px; height: 10px; animation-duration: 7s; animation-delay: 3s; }
+  #profil-page .cover .bubbles span:nth-child(4) { left: 58%; width: 18px; height: 18px; animation-duration: 10s; animation-delay: 0.5s; }
+  #profil-page .cover .bubbles span:nth-child(5) { left: 73%; width: 12px; height: 12px; animation-duration: 8.5s; animation-delay: 2s; }
+  #profil-page .cover .bubbles span:nth-child(6) { left: 90%; width: 20px; height: 20px; animation-duration: 12s; animation-delay: 4s; }
+  @keyframes pf-miakatra {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    10% { opacity: 0.8; }
+    100% { transform: translateY(-260px) scale(0.6); opacity: 0; }
+  }
+  #profil-page .cover.has-image .bubbles { display: none; }
+  #profil-page /* Profil */
+  .profile-head {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    padding: 0 24px 18px;
+    margin-top: -64px;
+    border-bottom: 1px solid rgba(var(--accent-rgb), 0.12);
+  }
+  #profil-page .avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+    width: 148px;
+    height: 148px;
+  }
+  #profil-page .avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 5px solid #ffffff;
+    background: var(--accent-light);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #profil-page .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  #profil-page .avatar .initiales {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 3.6rem;
+    color: #f6f3ec;
+    line-height: 1;
+  }
+  #profil-page .identity { padding-bottom: 6px; min-width: 0; }
+  #profil-page .identity h1 {
+    margin: 0 0 4px;
+    font-size: 1.7rem;
+    line-height: 1.15;
+    color: var(--text);
+  }
+  #profil-page .identity .sub {
+    margin: 0;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  #profil-page /* Onglets */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding: 0 16px;
+    border-bottom: 1px solid rgba(var(--accent-rgb), 0.12);
+  }
+  #profil-page .tab {
+    position: relative;
+    background: transparent;
+    border: none;
+    padding: 14px 16px;
+    font-size: 0.98rem;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  #profil-page .tab:hover { background: rgba(var(--accent-rgb), 0.06); }
+  #profil-page .tab.active { color: var(--accent); font-weight: bold; }
+  #profil-page .tab.active::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--accent);
+  }
+  #profil-page /* Contenu */
+  .content {
+    background: var(--bg);
+    padding: 16px;
+  }
+  #profil-page .panel { display: none; }
+  #profil-page .panel.active {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    animation: pf-miseho 0.3s ease-out;
+  }
+  @keyframes pf-miseho {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (min-width: 760px) {
+  #profil-page .panel.active { grid-template-columns: 340px 1fr; align-items: start; }
+  #profil-page .panel.single.active { grid-template-columns: 1fr; }
+  
+  }
+  #profil-page .card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.1);
+  }
+  #profil-page .card h2 {
+    margin: 0 0 12px;
+    font-family: 'Pinyon Script', cursive;
+    font-weight: normal;
+    font-size: 1.9rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  #profil-page .card p {
+    margin: 0 0 10px;
+    line-height: 1.7;
+    font-style: italic;
+  }
+  #profil-page .card p:last-child { margin-bottom: 0; }
+  #profil-page .info-list { list-style: none; margin: 0; padding: 0; }
+  #profil-page .info-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(var(--accent-rgb), 0.08);
+    font-size: 0.95rem;
+  }
+  #profil-page .info-list li:last-child { border-bottom: none; }
+  #profil-page .info-list svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--accent-light);
+  }
+  #profil-page .info-list li > div { min-width: 0; overflow-wrap: anywhere; }
+  #profil-page .info-list a { color: var(--accent); text-decoration: none; }
+  #profil-page .info-list a:hover { text-decoration: underline; }
+  #profil-page .info-list small { display: block; color: var(--muted); font-size: 0.78rem; }
+  #profil-page .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  #profil-page .feature {
+    padding: 16px 14px;
+    background: var(--bg);
+    border-radius: 12px;
+    text-align: center;
+  }
+  #profil-page .feature svg { width: 28px; height: 28px; color: var(--accent-light); margin-bottom: 6px; }
+  #profil-page .feature strong { display: block; color: var(--accent); margin-bottom: 4px; }
+  #profil-page .feature span { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+  @media (max-width: 600px) {
+  #profil-page .profile-head {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: -74px;
+      gap: 10px;
+    }
+  #profil-page .identity h1 { font-size: 1.4rem; }
+  #profil-page .cover { aspect-ratio: 16 / 8; }
+  
+  }
+
+
+  /* ---------- Photo de profil qui rétrécit et reste en haut au défilement ---------- */
+  #profil-page .page { overflow: hidden; }
+  #profil-page .avatar-wrap {
+    z-index: 10;
+    transform-origin: top center;
+    will-change: transform;
+    filter: drop-shadow(0 4px 10px rgba(var(--accent-rgb), 0.35));
+  }
+  #profil-page .avatar-label.gauche { right: 100%; transform-origin: right center; border-radius: 999px 0 0 999px; padding: 8px 14px 8px 20px; }
+  #profil-page .avatar-label.droite { left: 100%; transform-origin: left center; border-radius: 0 999px 999px 0; padding: 8px 20px 8px 14px; }
+  #profil-page .avatar-label {
+    position: absolute;
+    top: 74px;
+    z-index: -1;
+    background: #ffffff;
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    color: var(--accent);
+    white-space: nowrap;
+    transform: translateY(-50%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  #profil-page .avatar-label::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 18px;
+    background: #ffffff;
+  }
+  #profil-page .avatar-label.gauche::before { right: -18px; }
+  #profil-page .avatar-label.droite::before { left: -18px; }
+
+  #profil-page .feature[data-action] {
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  #profil-page .feature[data-action]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(var(--accent-rgb), 0.18);
+  }
+  #profil-page .feature[data-action]:active { transform: translateY(0) scale(0.97); }
+
+  #profil-page .pf-close {
+    position: fixed;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #ffffff;
+    box-shadow: none;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  #profil-page .pf-close svg { width: 20px; height: 20px; }
+  #profil-page .pf-close:hover { transform: rotate(90deg); }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="header-bg" id="header-bg"></div>
+    <div class="bubbles">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <h1 class="site-title" id="today-date"></h1>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="links">
+        <div class="item">
+          <a class="card" id="baiboly-link" data-label="Baiboly" href="B-Them1.html">
+            <img class="icon icon-baiboly" src="baiboly-icon.png" alt="Baiboly" onerror="this.parentNode.classList.add('no-img');this.remove()">
+          </a>
+        </div>
+        <div class="item">
+          <a class="card" id="fihirana-link" data-label="Fihirana" href="F-Them1.html">
+            <img class="icon" src="fihirana-icon.png" alt="Fihirana" onerror="this.parentNode.classList.add('no-img');this.remove()">
+          </a>
+        </div>
+      </div>
+      <div id="verse-card" class="verse-card"></div>
+      <div class="icons-row">
+        <div class="share-standalone" onclick="document.getElementById('qr-modal').classList.add('active')" role="button" tabindex="0">
+          <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.6" y1="10.5" x2="15.4" y2="6.5"></line>
+            <line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line>
+          </svg>
+        </div>
+        <div class="settings-anchor">
+          <button type="button" class="settings-btn" onclick="toggleFondPopover('bg-options-popover')" aria-label="Safidy ny fototra">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+          <div id="bg-options-popover" class="bg-options-popover">
+            <div class="pal-stage">
+            <div class="pal-collapse" id="pal-header">
+              <div class="pal-grid">
+                <button type="button" class="icon-swatch-btn" title="Sary" onclick="document.getElementById('header-bg-file-input').click(); closeFondPopover();">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <path d="M21 15l-5-5L5 21"></path>
+                </svg>
+                </button>
+                <button type="button" class="swatch-btn" style="background:#3d3730" title="Gris matroka" onclick="applyColor('header', '#3d3730')"></button>
+                <button type="button" class="swatch-btn" style="background:#4a3325" title="Marron matroka" onclick="applyColor('header', '#4a3325')"></button>
+                <button type="button" class="swatch-btn" style="background:#5c2a2a" title="Bordeaux matroka" onclick="applyColor('header', '#5c2a2a')"></button>
+                <button type="button" class="swatch-btn" style="background:#4a3352" title="Violet matroka" onclick="applyColor('header', '#4a3352')"></button>
+                <button type="button" class="swatch-btn" style="background:#4a5942" title="Vert matroka" onclick="applyColor('header', '#4a5942')"></button>
+                <button type="button" class="swatch-btn" style="background:#2f3e52" title="Bleu matroka" onclick="applyColor('header', '#2f3e52')"></button>
+                <button type="button" class="swatch-btn" style="background:#3e2412" title="Chocolat matroka" onclick="applyColor('header', '#3e2412')"></button>
+                <button type="button" class="swatch-btn" style="background:#6b4226" title="Marron" onclick="applyColor('header', '#6b4226')"></button>
+                <button type="button" class="swatch-btn" style="background:#7a3b2e" title="Terracotta" onclick="applyColor('header', '#7a3b2e')"></button>
+                <button type="button" class="swatch-btn" style="background:#8a5a2b" title="Caramel" onclick="applyColor('header', '#8a5a2b')"></button>
+                <button type="button" class="swatch-btn" style="background:#3b4a2f" title="Olive" onclick="applyColor('header', '#3b4a2f')"></button>
+                <button type="button" class="swatch-btn" style="background:#1f4e5a" title="Teal" onclick="applyColor('header', '#1f4e5a')"></button>
+                <button type="button" class="swatch-btn" style="background:#1f3a5f" title="Marine" onclick="applyColor('header', '#1f3a5f')"></button>
+                <button type="button" class="swatch-btn" style="background:#6b2f4a" title="Prune" onclick="applyColor('header', '#6b2f4a')"></button>
+                <button type="button" class="swatch-btn" style="background:#2b2b2b" title="Noir doux" onclick="applyColor('header', '#2b2b2b')"></button>
+              </div>
+            </div>
+            <div class="pal-collapse" id="pal-body">
+              <div class="pal-grid">
+                <button type="button" class="icon-swatch-btn" title="Sary" onclick="document.getElementById('bg-file-input').click(); closeFondPopover();">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <path d="M21 15l-5-5L5 21"></path>
+                </svg>
+                </button>
+                <button type="button" class="swatch-btn" style="background:#ffffff" title="Fotsy" onclick="applyColor('body', '#ffffff')"></button>
+                <button type="button" class="swatch-btn" style="background:#f3ece0" title="Cream malefaka" onclick="applyColor('body', '#f3ece0')"></button>
+                <button type="button" class="swatch-btn" style="background:#f8ddc8" title="Peach malefaka" onclick="applyColor('body', '#f8ddc8')"></button>
+                <button type="button" class="swatch-btn" style="background:#f3d9dc" title="Rose malefaka" onclick="applyColor('body', '#f3d9dc')"></button>
+                <button type="button" class="swatch-btn" style="background:#dfe8d8" title="Sage malefaka" onclick="applyColor('body', '#dfe8d8')"></button>
+                <button type="button" class="swatch-btn" style="background:#d9e6f2" title="Sky malefaka" onclick="applyColor('body', '#d9e6f2')"></button>
+                <button type="button" class="swatch-btn" style="background:#e4dcf0" title="Lilas malefaka" onclick="applyColor('body', '#e4dcf0')"></button>
+                <button type="button" class="swatch-btn" style="background:#f6f3ec" title="Ivoire" onclick="applyColor('body', '#f6f3ec')"></button>
+                <button type="button" class="swatch-btn" style="background:#fdf3c8" title="Jaune malefaka" onclick="applyColor('body', '#fdf3c8')"></button>
+                <button type="button" class="swatch-btn" style="background:#fbe3d0" title="Saumon malefaka" onclick="applyColor('body', '#fbe3d0')"></button>
+                <button type="button" class="swatch-btn" style="background:#f7d4e2" title="Rose bonbon" onclick="applyColor('body', '#f7d4e2')"></button>
+                <button type="button" class="swatch-btn" style="background:#d6ecd9" title="Menthe" onclick="applyColor('body', '#d6ecd9')"></button>
+                <button type="button" class="swatch-btn" style="background:#d2eef0" title="Turquoise malefaka" onclick="applyColor('body', '#d2eef0')"></button>
+                <button type="button" class="swatch-btn" style="background:#cfd8f3" title="Bleuet" onclick="applyColor('body', '#cfd8f3')"></button>
+                <button type="button" class="swatch-btn" style="background:#ece4e0" title="Taupe malefaka" onclick="applyColor('body', '#ece4e0')"></button>
+              </div>
+            </div>
+            <div class="pal-collapse open" id="pal-them-baiboly">
+              <div class="pal-them">
+                <div class="them-group">
+                  <span class="them-label">Baiboly</span>
+                  <div class="them-group-row">
+                    <button type="button" class="them-icon-btn them-btn" data-kind="baiboly" data-them="1" title="Baiboly · Them 1" onclick="safidyThem('baiboly', 1)"><img src="baiboly-them1-icon.png" alt="Baiboly Them 1" onerror="this.parentNode.classList.add('no-img');this.remove()"></button>
+                    <button type="button" class="them-icon-btn them-btn" data-kind="baiboly" data-them="2" title="Baiboly · Them 2" onclick="safidyThem('baiboly', 2)"><img src="baiboly-them2-icon.png" alt="Baiboly Them 2" onerror="this.parentNode.classList.add('no-img');this.remove()"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pal-collapse" id="pal-them-fihirana">
+              <div class="pal-them">
+                <div class="them-group">
+                  <span class="them-label">Fihirana</span>
+                  <div class="them-group-row">
+                    <button type="button" class="them-icon-btn them-btn" data-kind="fihirana" data-them="1" title="Fihirana · Them 1" onclick="safidyThem('fihirana', 1)"><img src="them1-icon.PNG" alt="Fihirana Them 1" onerror="this.parentNode.classList.add('no-img');this.remove()"></button>
+                    <button type="button" class="them-icon-btn them-btn" data-kind="fihirana" data-them="2" title="Fihirana · Them 2" onclick="safidyThem('fihirana', 2)"><img src="them2-icon.PNG" alt="Fihirana Them 2" onerror="this.parentNode.classList.add('no-img');this.remove()"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="swatch-row tools-row">
+              <button type="button" class="them-icon-btn tool-toggle" title="Lohapejy" aria-label="Loko ny lohapejy" onclick="toggleFlyout('pal-header', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <rect x="3" y="3" width="18" height="6" rx="2" fill="currentColor" fill-opacity="0.35"></rect>
+                </svg>
+              </button>
+              <button type="button" class="them-icon-btn tool-toggle" title="Tenan'ny pejy" aria-label="Loko ny tenan'ny pejy" onclick="toggleFlyout('pal-body', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <rect x="3" y="9" width="18" height="12" rx="2" fill="currentColor" fill-opacity="0.35"></rect>
+                </svg>
+              </button>
+              <button type="button" class="them-icon-btn tool-toggle open" title="Them Baiboly" aria-label="Safidio ny Them Baiboly" onclick="toggleFlyout('pal-them-baiboly', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              </button>
+              <button type="button" class="them-icon-btn tool-toggle" title="Them Fihirana" aria-label="Safidio ny Them Fihirana" onclick="toggleFlyout('pal-them-fihirana', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="share-standalone" onclick="asehoHira(localStorage.getItem('hiraLastKileo') || 'fanatitra')" role="button" tabindex="0" aria-label="Tonon-kira farany">
+          <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l10-2v13"></path>
+            <circle cx="6.5" cy="18" r="2.5"></circle>
+            <circle cx="16.5" cy="16" r="2.5"></circle>
+          </svg>
+        </div>
+        <div class="share-standalone" onclick="ouvrirProfil()" role="button" tabindex="0" aria-label="Momba ny tranokala">
+          <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </div>
+        <input type="file" id="bg-file-input" accept="image/*" style="display:none">
+        <input type="file" id="header-bg-file-input" accept="image/*" style="display:none">
+      </div>
+    </div>
+
+  </main>
+
+  <div id="qr-modal" class="qr-modal" onclick="const m=this; m.classList.add('closing'); setTimeout(()=>{m.classList.remove('active'); m.classList.remove('closing');}, 250);">
+    <img src="QrCode.png" alt="QR Code" class="qr-modal-img">
+  </div>
+
+  <div id="hira-lyrics-box" class="hira-lyrics-box" onclick="if(event.target===this){this.classList.add('closing'); setTimeout(()=>{this.classList.remove('active');this.classList.remove('closing');}, 250);}"></div>
+
+  <div id="profil-page" role="dialog" aria-label="Momba ny tranokala">
+  <button type="button" class="pf-close" onclick="fermerProfil()" aria-label="Akatony">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+  </button>
+  <div class="page">
+
+    <!-- Couverture -->
+    <div class="cover has-image" id="cover" style="background-image: url('couverture.png'), linear-gradient(135deg, rgba(107, 66, 38, 0.9), rgba(156, 107, 70, 0.75) 60%, rgba(236, 227, 211, 0.9)); background-size: cover, cover; background-position: center, center; background-repeat: no-repeat, no-repeat;"></div>
+
+    <!-- Photo de profil + identité -->
+    <div class="profile-head">
+      <div class="avatar-wrap">
+        <div class="avatar" id="avatar">
+          <img src="profile.png" alt="Sary profil" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='profil.png';}else{this.outerHTML='<span class=&quot;initiales&quot;>RM</span>';}">
+        </div>
+        <span class="avatar-label gauche">MiaMi</span>
+        <span class="avatar-label droite">Creator</span>
+      </div>
+      <div class="identity">
+        <h1>RAZANAMAHENINA H. Mbolamihaja</h1>
+        <p class="sub">Ny namorona ny application</p>
+      </div>
+    </div>
+
+    <!-- Onglets -->
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-panel="panel-momba" role="tab">Momba ahy</button>
+      <button type="button" class="tab" data-panel="panel-tranokala" role="tab">Ny Apps</button>
+    </div>
+
+    <div class="content">
+
+      <!-- Onglet Momba ahy -->
+      <div class="panel active" id="panel-momba">
+        <div class="card">
+          <h2>Fampahalalana</h2>
+          <ul class="info-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <div>RAZANAMAHENINA H. Mbolamihaja<small>Anarana</small></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+              <div>Ambohimanambola<small>Toerana</small></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <div>2026<small>Taona namoronana ny Apps</small></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <div><a href="tel:0352081782">035 20 817 82</a><small>Contact</small></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <div><a href="mailto:ma6nina@gmail.com">ma6nina@gmail.com</a><small>E-mail</small></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              <div><a href="https://www.facebook.com/sera.beka.1" target="_blank" rel="noopener">facebook.com/M'tre Hibou</a><small>Facebook</small></div>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="card">
+            <h2>Ny momban'nyApps</h2>
+            <p>Izy ity dia fitaovana kely misy ny Baiboly, ny Fihirana ho an'ny fotom-pivavahana Adventiste izay noforonona mba hampazoto hanao ny asan'Andriamanitra ary koa hampitombo ny aim-panahy ho ahy sy ho anao.</p>
+            <p>Natao hampitoviana ny fahazoana ny teny sy ny hira, mora vakiana any amin'ny finday ary mora zaraina kokoa amin'ny alalan'ny QrCode ao amin'ny pejy fandraisana.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Onglet Tranokala -->
+      <div class="panel single" id="panel-tranokala">
+        <div class="card">
+          <h2>Ny ao anatiny</h2>
+          <div class="feature-grid">
+            <div class="feature" data-action="baiboly" role="button" tabindex="0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              <strong>Baiboly</strong>
+              <span>Ny Soratra Masina</span>
+            </div>
+            <div class="feature" data-action="fihirana" role="button" tabindex="0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"></path><circle cx="6.5" cy="18" r="2.5"></circle><circle cx="16.5" cy="16" r="2.5"></circle></svg>
+              <strong>Fihirana</strong>
+              <span>Ny hira sy ny tonon-kira</span>
+            </div>
+            <div class="feature" data-action="hira" role="button" tabindex="0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+              <strong>Hira fototra</strong>
+              <span>Ireo hira 4 fototra ao amin'ny Culte</span>
+            </div>
+            <div class="feature" data-action="partage" role="button" tabindex="0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"></line><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line></svg>
+              <strong>Partage</strong>
+              <span>Zarao amin'ny QR code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  
+  
+
+  
+  </div>
+
+  <script>
+    const andro = ["Alahady","Alatsinainy","Talata","Alarobia","Alakamisy","Zoma","Sabata"];
+    const volana = ["Jan","Feb","Mar","Apr","Mey","Jon","Jol","Aog","Sep","Okt","Nov","Des"];
+    const d = new Date();
+    const teny = `<span class="andro-wrap"><span class="andro-lehibe">${andro[d.getDay()]}</span><span class="anio-label">Anio</span></span><br><span class="daty-feno">${d.getDate()} ${volana[d.getMonth()]} ${d.getFullYear()}</span>`;
+    document.getElementById('today-date').innerHTML = teny;
+
+    // Andininy an-kitapo, miseho eo ambonin'ny bouton isaky ny misokatra ny pejy
+    const andininy = [
+      { teny: "Hitahy anao anie Jehovah ka hiaro anao; hampamirapiratra ny tavany aminao anie Jehovah ka hamindra fo aminao; hanandratra ny tavany aminao anie Jehovah ka hanome anao fiadanana.", loharano: "Nomery 6:24-26" },
+      { teny: "Ho aminareo rehetra anie ny fahasoavan'i Jesosy Kristy Tompo sy ny fitiavan'Andriamanitra ary ny firaisan'ny Fanahy Masina.", loharano: "2 Korintiana 13:14" },
+      { teny: "Andriamanitra anie hamindra fo amintsika ka hitahy antsika, ary hampamirapiratra ny tavany amintsika.", loharano: "Salamo 67:1" },
+      { teny: "Andriamanitry ny fanantenana anie hameno anareo amin'ny fifaliana sy ny fiadanana rehetra amin'ny finoana, mba hitomboan'ny fanantenanareo, amin'ny herin'ny Fanahy Masina.", loharano: "Romana 15:13" },
+      { teny: "Ho aminareo anie ny fiadanana. Toy ny nanirahan'ny Ray Ahy no anirahako anareo koa.", loharano: "Jaona 20:21" },
+      { teny: "Fa Izy no fiadanantsika... koa amin'izany, tafalatsaka aminy noho ny finoana, dia manam-piadanana amin'Andriamanitra isika, amin'ny alalan'i Jesosy Kristy Tompontsika.", loharano: "Efesiana 2:14, Romana 5:1" },
+      { teny: "Ho aminareo anie ny fahasoavana sy ny fiadanana avy amin'Andriamanitra Raintsika sy Jesosy Kristy Tompo.", loharano: "Galatiana 1:3" },
+      { teny: "Aoka ny fiadanan'i Kristy hanapaka ao am-ponareo... ary aoka ho feno fisaorana ianareo.", loharano: "Kolosiana 3:15" }
+    ];
+    const verseVoafidy = andininy[Math.floor(Math.random() * andininy.length)];
+    document.getElementById('verse-card').innerHTML =
+      `<p class="verse-teny">&ldquo;${verseVoafidy.teny}&rdquo;</p><p class="verse-loharano">${verseVoafidy.loharano}</p>`;
+
+    // Tonon-kira, mitahiry mivantana ato (tsy pejy hafa)
+    const hiraData = {
+      fanatitra: {
+        titre: "Fanatitra",
+        tonony: "O! ny fanatitra entinay\nRaiso, ekeo ry Ray\nMba arotsahy ho aminay\nNy fitahianao.\nAmen!"
+      },
+      vavaka: {
+        titre: "Vavaka",
+        tonony: "Mihainoa, Tompo ô!\nNy fivavakay anio,\nRaisonao ankehitrio\nNy fisaoranay Anao"
+      },
+      mangina: {
+        titre: "Mangina",
+        tonony: "Mangina! Mangina!\nHenoy fa injao,\nIlay Tompo irina\nManatona anao.\nHenoy fa mandona\nAm-ponay izao;\nMiandry mifona,\nTe hiditra ao."
+      },
+      deraina: {
+        titre: "Deraina",
+        tonony: "Derainay Hianao, ry Ray\nDerainay Jeso Tomponay,\nDerainay ny Fanahy koa,\nDerainay fa mpanisy soa."
+      }
+    };
+
+    const hiraIcons = {
+      fanatitra: `<img class="hira-modal-icon" src="fanatitra-icon.png" alt="Fanatitra">`,
+      vavaka: `<img class="hira-modal-icon" src="vavaka-icon.png" alt="Vavaka">`,
+      mangina: `<img class="hira-modal-icon" src="mangina-icon.png" alt="Mangina">`,
+      deraina: `<img class="hira-modal-icon" src="deraina-icon.png" alt="Deraina">`
+    };
+
+    function asehoHira(kileo) {
+      const box = document.getElementById('hira-lyrics-box');
+      const h = hiraData[kileo];
+      if (!h) return;
+      try { localStorage.setItem('hiraLastKileo', kileo); } catch (err) { console.warn('Tsy voatahiry ny hira farany:', err); }
+      const icon = hiraIcons[kileo] || '';
+      const zoomVoatahiry = parseFloat(localStorage.getItem('hiraZoom')) || 1;
+      const lokoVoatahiry = localStorage.getItem('hiraLoko_' + kileo) || '#ffffff';
+      box.innerHTML = `
+        <div class="hira-card-inner" id="hira-card-inner" style="background-color:${lokoVoatahiry};">
+          <div class="hira-scroll-area">
+            ${icon}
+            <p class="titre" style="transform:scale(${zoomVoatahiry});">${h.titre}</p>
+            <div class="titre-divider"></div>
+            <p class="tonony" style="font-size:${zoomVoatahiry}em;">${h.tonony ? h.tonony : 'Tsy mbola misy tonon-kira voarakitra eto.'}</p>
+          </div>
+          <div class="hira-controls-area">
+            <input type="range" class="zoom-slider" min="0.8" max="2.2" step="0.1" value="${zoomVoatahiry}" style="transform: scaleX(${0.85 + (zoomVoatahiry-0.8)/1.4*0.3});" oninput="event.stopPropagation(); const v=parseFloat(this.value); const card=document.getElementById('hira-card-inner'); card.querySelector('.tonony').style.fontSize = v + 'em'; card.querySelector('.titre').style.transform = 'scale(' + v + ')'; this.style.transform = 'scaleX(' + (0.85 + (v-0.8)/1.4*0.3) + ')'; try { localStorage.setItem('hiraZoom', v); } catch(err) { console.warn('Tsy voatahiry ny zoom:', err); }" onclick="event.stopPropagation();" aria-label="Zoom ny tonon-kira">
+            <div class="hira-loko-row" onclick="event.stopPropagation();">
+              <button type="button" class="swatch-btn" style="background:#ffffff" title="Fotsy" onclick="ovaHiraLoko('${kileo}', '#ffffff')"></button>
+              <button type="button" class="swatch-btn" style="background:#f3ece0" title="Cream malefaka" onclick="ovaHiraLoko('${kileo}', '#f3ece0')"></button>
+              <button type="button" class="swatch-btn" style="background:#f8ddc8" title="Peach malefaka" onclick="ovaHiraLoko('${kileo}', '#f8ddc8')"></button>
+              <button type="button" class="swatch-btn" style="background:#f3d9dc" title="Rose malefaka" onclick="ovaHiraLoko('${kileo}', '#f3d9dc')"></button>
+              <button type="button" class="swatch-btn" style="background:#dfe8d8" title="Sage malefaka" onclick="ovaHiraLoko('${kileo}', '#dfe8d8')"></button>
+              <button type="button" class="swatch-btn" style="background:#d9e6f2" title="Sky malefaka" onclick="ovaHiraLoko('${kileo}', '#d9e6f2')"></button>
+              <button type="button" class="swatch-btn" style="background:#e4dcf0" title="Lilas malefaka" onclick="ovaHiraLoko('${kileo}', '#e4dcf0')"></button>
+            </div>
+          </div>
+        </div>
+        <div class="hira-modal-nav" onclick="event.stopPropagation();">
+          <button type="button" class="hira-nav-btn${kileo === 'fanatitra' ? ' active' : ''}" style="${kileo === 'fanatitra' ? `background:${lokoVoatahiry};` : ''}" onclick="asehoHira('fanatitra')">
+            <span class="hira-nav-icon-circle"><img src="fanatitra-icon.png" alt="Fanatitra"></span>
+            <span>Fanatitra</span>
+          </button>
+          <button type="button" class="hira-nav-btn${kileo === 'vavaka' ? ' active' : ''}" style="${kileo === 'vavaka' ? `background:${lokoVoatahiry};` : ''}" onclick="asehoHira('vavaka')">
+            <span class="hira-nav-icon-circle"><img src="vavaka-icon.png" alt="Vavaka"></span>
+            <span>Vavaka</span>
+          </button>
+          <button type="button" class="hira-nav-btn${kileo === 'mangina' ? ' active' : ''}" style="${kileo === 'mangina' ? `background:${lokoVoatahiry};` : ''}" onclick="asehoHira('mangina')">
+            <span class="hira-nav-icon-circle"><img src="mangina-icon.png" alt="Mangina"></span>
+            <span>Mangina</span>
+          </button>
+          <button type="button" class="hira-nav-btn${kileo === 'deraina' ? ' active' : ''}" style="${kileo === 'deraina' ? `background:${lokoVoatahiry};` : ''}" onclick="asehoHira('deraina')">
+            <span class="hira-nav-icon-circle"><img src="deraina-icon.png" alt="Deraina"></span>
+            <span>Deraina</span>
+          </button>
+        </div>
+      `;
+      box.classList.remove('closing');
+      box.classList.add('active');
+    }
+
+    function ovaHiraLoko(kileo, color) {
+      const card = document.getElementById('hira-card-inner');
+      if (card) card.style.backgroundColor = color;
+      const navBtn = document.querySelector('.hira-nav-btn.active');
+      if (navBtn) navBtn.style.background = color;
+      try {
+        localStorage.setItem('hiraLoko_' + kileo, color);
+      } catch (err) {
+        console.warn('Tsy voatahiry ny loko:', err);
+      }
+    }
+
+    // Fanovana ny sary/loko fototra — Lohapejy (header) sy Tenan'ny pejy (body), tsirairay
+    const bgInput = document.getElementById('bg-file-input');
+    const headerBgInput = document.getElementById('header-bg-file-input');
+    const headerEl = document.getElementById('header-bg');
+    const mainEl = document.querySelector('main');
+
+    const savedBgColor = localStorage.getItem('fondColor');
+    const savedBg = localStorage.getItem('fondJpgDataUrl');
+    if (savedBgColor) {
+      mainEl.style.backgroundImage = 'none';
+      mainEl.style.backgroundColor = savedBgColor;
+    } else if (savedBg) {
+      mainEl.style.backgroundImage =
+        `linear-gradient(to bottom, rgba(246,243,236,0) 0%, rgba(236,227,211,0.2) 15%, rgba(246,243,236,0.5) 32%, rgba(246,243,236,0.85) 50%, rgba(246,243,236,0.9) 70%, rgba(246,243,236,0.88) 100%), url('${savedBg}')`;
+      mainEl.style.backgroundSize = 'cover';
+      mainEl.style.backgroundPosition = 'top center';
+    }
+
+    const savedHeaderColor = localStorage.getItem('headerColor');
+    const savedHeaderBg = localStorage.getItem('headerBgDataUrl');
+    if (savedHeaderColor) {
+      headerEl.style.backgroundImage = 'none';
+      headerEl.style.backgroundColor = savedHeaderColor;
+    } else if (savedHeaderBg) {
+      headerEl.style.backgroundImage =
+        `linear-gradient(rgba(107,66,38,0.55), rgba(107,66,38,0.7)), url('${savedHeaderBg}')`;
+      headerEl.style.backgroundSize = 'cover';
+      headerEl.style.backgroundPosition = 'center';
+    }
+
+    bgInput.addEventListener('change', function () {
+      const file = this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        mainEl.style.backgroundColor = '';
+        mainEl.style.backgroundImage =
+          `linear-gradient(to bottom, rgba(246,243,236,0) 0%, rgba(236,227,211,0.2) 15%, rgba(246,243,236,0.5) 32%, rgba(246,243,236,0.85) 50%, rgba(246,243,236,0.9) 70%, rgba(246,243,236,0.88) 100%), url('${dataUrl}')`;
+        mainEl.style.backgroundSize = 'cover';
+        mainEl.style.backgroundPosition = 'top center';
+        try {
+          localStorage.setItem('fondJpgDataUrl', dataUrl);
+          localStorage.removeItem('fondColor');
+        } catch (err) {
+          console.warn('Tsy voatahiry ny sary (mety be loatra):', err);
+          alert('Tsy voatahiry ilay sary — be loatra angamba ny haben\'ny rakitra. Andramo sary kely kokoa.');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    headerBgInput.addEventListener('change', function () {
+      const file = this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        headerEl.style.backgroundColor = '';
+        headerEl.style.backgroundImage =
+          `linear-gradient(rgba(107,66,38,0.55), rgba(107,66,38,0.7)), url('${dataUrl}')`;
+        headerEl.style.backgroundSize = 'cover';
+        headerEl.style.backgroundPosition = 'center';
+        try {
+          localStorage.setItem('headerBgDataUrl', dataUrl);
+          localStorage.removeItem('headerColor');
+        } catch (err) {
+          console.warn('Tsy voatahiry ny sary header (mety be loatra):', err);
+          alert('Tsy voatahiry ilay sary — be loatra angamba ny haben\'ny rakitra. Andramo sary kely kokoa.');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Loko malefaka voafidy mivantana (swatch), avy amin'ny fizarana Lohapejy na Tenan'ny pejy
+    function applyColor(kind, color) {
+      if (kind === 'header') {
+        headerEl.style.backgroundImage = 'none';
+        headerEl.style.backgroundColor = color;
+        try {
+          localStorage.setItem('headerColor', color);
+          localStorage.removeItem('headerBgDataUrl');
+        } catch (err) {
+          console.warn('Tsy voatahiry ny loko header:', err);
+        }
+      } else {
+        mainEl.style.backgroundImage = 'none';
+        mainEl.style.backgroundColor = color;
+        try {
+          localStorage.setItem('fondColor', color);
+          localStorage.removeItem('fondJpgDataUrl');
+        } catch (err) {
+          console.warn('Tsy voatahiry ny loko:', err);
+        }
+      }
+    }
+
+    // Safidin'ny Them ho an'ny Fihirana (tahirizina ao amin'ny localStorage)
+    // Them misaraka ho an'ny Fihirana (F-Them1/2.html) sy ny Baiboly (B-Them1/2.html)
+    var themConfig = {
+      fihirana: { link: 'fihirana-link', prefix: 'F-Them', key: 'fihiranaThem' },
+      baiboly: { link: 'baiboly-link', prefix: 'B-Them', key: 'baibolyThem' }
+    };
+    function ampiasaoThem(kind, n) {
+      var c = themConfig[kind];
+      document.getElementById(c.link).href = c.prefix + n + '.html';
+      document.querySelectorAll('.them-btn[data-kind="' + kind + '"]').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.them === String(n));
+      });
+    }
+    function safidyThem(kind, n) {
+      ampiasaoThem(kind, n);
+      try { localStorage.setItem(themConfig[kind].key, n); } catch (err) { console.warn('Tsy voatahiry ny Them:', err); }
+    }
+    (function () {
+      Object.keys(themConfig).forEach(function (kind) {
+        var n = 1;
+        try { n = localStorage.getItem(themConfig[kind].key) === '2' ? 2 : 1; } catch (err) {}
+        ampiasaoThem(kind, n);
+      });
+    })();
+
+    // Fitantanana ny popover: mikatona ho azy raha mikitika ivelany
+    function fermerFlyouts() {
+      document.querySelectorAll('.pal-collapse.open, .tool-toggle.open').forEach(el => el.classList.remove('open'));
+    }
+    function closeFondPopover() {
+      document.querySelectorAll('.bg-options-popover.active').forEach(el => el.classList.remove('active'));
+    }
+    function toggleFlyout(id, btn) {
+      const target = document.getElementById(id);
+      if (target.classList.contains('open')) return;
+      fermerFlyouts();
+      target.classList.add('open');
+      btn.classList.add('open');
+    }
+    function toggleFondPopover(idToToggle) {
+      const target = document.getElementById(idToToggle);
+      const isActive = target.classList.contains('active');
+      closeFondPopover();
+      if (!isActive) {
+        target.classList.add('active');
+        fermerFlyouts();
+        document.getElementById('pal-them-baiboly').classList.add('open');
+        document.querySelector('.tool-toggle[title="Them Baiboly"]').classList.add('open');
+      }
+    }
+    document.addEventListener('click', function (e) {
+      const clickedInsideAnchor = e.target.closest('.settings-anchor');
+      if (!clickedInsideAnchor) {
+        closeFondPopover();
+      }
+    });
+
+    // ===== Page profil (superposée à l'accueil) =====
+    (function () {
+      // Onglets
+      document.querySelectorAll('#profil-page .tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('#profil-page .tab').forEach(function (t) { t.classList.remove('active'); });
+          document.querySelectorAll('#profil-page .panel').forEach(function (p) { p.classList.remove('active'); });
+          tab.classList.add('active');
+          document.getElementById(tab.dataset.panel).classList.add('active');
+        });
+      });
+
+      const pageEl = document.getElementById('profil-page');
+
+      // La photo de profil rétrécit et se fixe en haut quand on défile
+      const avatarWrapEl = document.querySelector('#profil-page .avatar-wrap');
+      const headEl = document.querySelector('#profil-page .profile-head');
+      const labelEls = avatarWrapEl.querySelectorAll('.avatar-label');
+      const MARGE_HAUT = 10;
+      const ECHELLE_MIN = 0.62;
+      function majAvatar() {
+        const depart = headEl.offsetTop + avatarWrapEl.offsetTop - MARGE_HAUT;
+        const y = pageEl.scrollTop;
+        const p = depart > 0 ? Math.min(1, Math.max(0, y / depart)) : 1;
+        const decalage = Math.max(0, y - depart);
+        const echelle = 1 - (1 - ECHELLE_MIN) * p;
+        // La photo se centre horizontalement en se fixant en haut
+        const dx = (headEl.offsetWidth / 2 - (avatarWrapEl.offsetLeft + avatarWrapEl.offsetWidth / 2)) * p;
+        avatarWrapEl.style.transform = 'translate(' + dx + 'px, ' + decalage + 'px) scale(' + echelle + ')';
+        // Les textes se redressent à taille normale et apparaissent quand la photo est petite
+        const opacite = Math.min(1, Math.max(0, (p - 0.6) / 0.4));
+        labelEls.forEach(function (el) {
+          el.style.transform = 'translateY(-50%) scale(' + (1 / echelle) + ')';
+          el.style.opacity = opacite;
+        });
+      }
+      pageEl.addEventListener('scroll', majAvatar, { passive: true });
+      window.addEventListener('resize', majAvatar);
+      window.ouvrirProfil = function () {
+        window.scrollTo(0, 0);
+        pageEl.style.top = '0px';
+        clearTimeout(fermetureTimer);
+        document.body.classList.add('profil-open');
+        pageEl.classList.remove('closing');
+        pageEl.classList.add('active');
+        pageEl.scrollTop = 0;
+        majAvatar();
+        document.body.style.overflow = 'hidden';
+        try { history.pushState({ profil: 1 }, ''); } catch (err) {}
+      };
+      let fermetureTimer;
+      function masquer() {
+        if (!pageEl.classList.contains('active') || pageEl.classList.contains('closing')) return;
+        pageEl.classList.add('closing');
+        document.body.classList.remove('profil-open');
+        fermetureTimer = setTimeout(function () {
+          pageEl.classList.remove('active', 'closing');
+          document.body.style.overflow = '';
+        }, 300);
+      }
+      window.fermerProfil = function () {
+        if (history.state && history.state.profil) { history.back(); } else { masquer(); }
+      };
+      window.addEventListener('popstate', masquer);
+
+      // Les 4 boîtes de l'onglet « Ny Apps » : un clic fait apparaître leur contenu
+      const actionsFeature = {
+        baiboly: function () { location.href = document.getElementById('baiboly-link').href; },
+        fihirana: function () { location.href = document.getElementById('fihirana-link').href; },
+        hira: function () { asehoHira(localStorage.getItem('hiraLastKileo') || 'fanatitra'); },
+        partage: function () { document.getElementById('qr-modal').classList.add('active'); }
+      };
+      document.querySelectorAll('#profil-page .feature[data-action]').forEach(function (el) {
+        const lancer = function () { actionsFeature[el.dataset.action](); };
+        el.addEventListener('click', lancer);
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lancer(); }
+        });
+      });
+      // Clic à l'extérieur de la page => fermeture
+      pageEl.addEventListener('click', function (e) {
+        if (e.target === pageEl) window.fermerProfil();
+      });
+      document.addEventListener('click', function (e) {
+        if (pageEl.classList.contains('active') && !pageEl.contains(e.target) && !e.target.closest('.share-standalone') && !e.target.closest('.hira-lyrics-box') && !e.target.closest('.qr-modal')) {
+          window.fermerProfil();
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && pageEl.classList.contains('active')) window.fermerProfil();
+      });
+    })();
+  </script>
+
+</body>
+</html>

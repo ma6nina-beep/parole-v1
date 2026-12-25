@@ -53,6 +53,11 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView v, String url) {
                 v.evaluateJavascript(LOCK_JS, null);
+                // Rehefa avy amin'ny tongasoa : fafana ny historique, tsy miverina aminy
+                if (url.endsWith("/index.html") && v.copyBackForwardList().getCurrentIndex() > 0
+                        && v.copyBackForwardList().getItemAtIndex(0).getUrl().endsWith("/tongasoa.html")) {
+                    v.clearHistory();
+                }
             }
 
             @Override
@@ -87,7 +92,11 @@ public class MainActivity extends Activity {
         });
 
         if (state == null || web.restoreState(state) == null) {
-            web.loadUrl("https://" + HOST + "/assets/tongasoa.html");
+            // tongasoa.html : indray mandeha ihany (voalohany)
+            android.content.SharedPreferences prefs = getPreferences(MODE_PRIVATE);
+            boolean efaHita = prefs.getBoolean("tongasoa", false);
+            prefs.edit().putBoolean("tongasoa", true).apply();
+            web.loadUrl("https://" + HOST + "/assets/" + (efaHita ? "index.html" : "tongasoa.html"));
         }
     }
 

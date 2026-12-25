@@ -1461,6 +1461,12 @@
   }
   #profil-page .pf-close svg { width: 20px; height: 20px; }
   #profil-page .pf-close:hover { transform: rotate(90deg); }
+  .links .item { animation: midona-havia 1.4s cubic-bezier(.3,.7,.4,1) both; }
+  .links .item:nth-child(2) { animation-name: midona-havanana; animation-delay: .15s; }
+  @keyframes midona-havia { 0% { opacity: 0; transform: translateX(-100vw) rotate(-360deg) scale(2); } 55% { opacity: 1; transform: translateX(22px) rotate(12deg) scale(1.2); } 72% { transform: translateX(-14px) rotate(-8deg) scale(.9); } 86% { transform: translateX(6px) rotate(3deg) scale(1.05); } 100% { opacity: 1; transform: none; } }
+  @keyframes midona-havanana { 0% { opacity: 0; transform: translateX(100vw) rotate(360deg) scale(2); } 55% { opacity: 1; transform: translateX(-22px) rotate(-12deg) scale(1.2); } 72% { transform: translateX(14px) rotate(8deg) scale(.9); } 86% { transform: translateX(-6px) rotate(-3deg) scale(1.05); } 100% { opacity: 1; transform: none; } }
+  main { overflow-x: clip; }
+  @media (prefers-reduced-motion: reduce) { .links .item { animation: none; } }
 </style>
 </head>
 <body>

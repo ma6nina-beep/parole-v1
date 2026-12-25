@@ -87,7 +87,7 @@ public class MainActivity extends Activity {
         });
 
         if (state == null || web.restoreState(state) == null) {
-            web.loadUrl("https://" + HOST + "/assets/index.html");
+            web.loadUrl("https://" + HOST + "/assets/tongasoa.html");
         }
     }
 

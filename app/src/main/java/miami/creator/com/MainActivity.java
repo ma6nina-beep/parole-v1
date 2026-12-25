@@ -92,11 +92,8 @@ public class MainActivity extends Activity {
         });
 
         if (state == null || web.restoreState(state) == null) {
-            // tongasoa.html : indray mandeha ihany (voalohany)
-            android.content.SharedPreferences prefs = getPreferences(MODE_PRIVATE);
-            boolean efaHita = prefs.getBoolean("tongasoa", false);
-            prefs.edit().putBoolean("tongasoa", true).apply();
-            web.loadUrl("https://" + HOST + "/assets/" + (efaHita ? "index.html" : "tongasoa.html"));
+            // tongasoa.html : isaky ny sokafana ny application
+            web.loadUrl("https://" + HOST + "/assets/tongasoa.html");
         }
     }
 
@@ -140,6 +137,6 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        else finish(); // mikatona tanteraka, ka hiseho indray ny tongasoa
     }
 }

@@ -46,13 +46,11 @@
     -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
     mask-image: linear-gradient(to bottom, #000 65%, transparent);
   }
-  h1 span:first-child { animation: sokatra 1.6s cubic-bezier(.3,.7,.4,1) both; }
-  @keyframes sokatra { 0% { transform: translateY(-75vh) scale(3.5) rotate(-25deg); opacity: 0; } 45% { transform: translateY(20px) scale(1.25, .75) rotate(4deg); opacity: 1; } 62% { transform: translateY(-35px) scale(.9, 1.15) rotate(-3deg); } 78% { transform: translateY(8px) scale(1.08, .94) rotate(1deg); } 90% { transform: translateY(-6px) scale(.98, 1.02); } 100% { transform: none; opacity: 1; } }
   body { overflow-x: hidden; }
-  h1 i { display: inline-block; font-style: normal; text-shadow: 1px 1px 0 #c2a27e, 2px 2px 0 #b08c66, 3px 3px 0 #9a764f, 5px 7px 10px rgba(0,0,0,.3); animation: vadika 3s ease-in-out infinite; }
-  @keyframes vadika { 0% { transform: perspective(400px) rotateY(0); } 50%, 100% { transform: perspective(400px) rotateY(360deg); } }
+  h1 i { display: inline-block; font-style: normal; text-shadow: 1px 1px 0 #c2a27e, 2px 2px 0 #b08c66, 3px 3px 0 #9a764f, 5px 7px 10px rgba(0,0,0,.3); animation: miseho 1s cubic-bezier(.2,.8,.3,1) both, hazavana 3.6s ease-in-out infinite; }
+  @keyframes miseho { from { opacity: 0; transform: translateY(40px) scale(.4) rotate(-20deg); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes hazavana { 0%, 30%, 100% { color: #4a3325; } 15% { color: #d99a2b; } }
   p { margin-block: auto; text-align: center; font: italic 1rem/1.5 Georgia, serif; max-width: 320px; padding: 0 16px; position: relative; top: 15px; }
-  p::before { content: ""; display: block; width: 120px; height: 2px; margin: 0 auto 12px; background: #000; }
   h1 {
     font-size: clamp(3.5rem, 18vw, 7rem);
     font-weight: normal;
@@ -62,8 +60,8 @@
     display: inline-block;
     animation: onja 2s ease-in-out infinite;
   }
-  h1 span:first-child { display: block; width: fit-content; margin: 0 auto; font-size: clamp(5.5rem, 34vw, 11rem); line-height: 1; }
-  h1 span + span { color: #c9566a; display: block; font-size: 2.8rem; line-height: 1; margin-top: -0.35em; animation-delay: .3s; }
+  h1 span:first-child { animation: none; display: block; width: fit-content; margin: 0 auto; font-size: clamp(5.5rem, 34vw, 11rem); line-height: 1; }
+  h1 span + span { color: #c9566a; display: block; font-size: clamp(3rem, 18vw, 6rem); line-height: 1; margin-top: -0.12em; animation-delay: .3s; }
   a { position: relative; z-index: 1; margin-top: calc(-3vh - 40px); text-shadow: 0 0 12px #f6f3ec, 0 0 4px #f6f3ec; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
   a:active { transform: scale(.96); }
   a:focus-visible { outline: 3px solid #c9566a; outline-offset: 3px; }
@@ -72,12 +70,25 @@
   p { animation: malefaka 1.1s ease-out .8s both; }
   @keyframes malefaka { from { opacity: 0; transform: translateY(18px); filter: blur(4px); } to { opacity: 1; transform: none; filter: blur(0); } }
   @media (prefers-reduced-motion: reduce) { p { animation: none; } }
+  /* mihetsika kely isaky ny litera */
+  h1 i { animation-name: miseho, hazavana, mihetsika; animation-duration: 1s, 3.6s, 3s; animation-timing-function: cubic-bezier(.2,.8,.3,1), ease-in-out, ease-in-out; animation-iteration-count: 1, infinite, infinite; animation-fill-mode: both, none, none; }
+  h1 span + span { position: relative; left: -6vw; z-index: 2; margin-top: -0.35em; animation: avyankavia 1.2s cubic-bezier(.2,.8,.3,1.15) 1.5s both; }
+  @keyframes avyankavia { from { opacity: 0; transform: translateY(-110px); } to { opacity: 1; transform: none; } }
+  h1 b { display: inline-block; font-weight: normal; }
+  @keyframes mihetsika { 0%, 100% { translate: 0 0; rotate: 0deg; } 30% { translate: 0 -3px; rotate: -2deg; } 65% { translate: 0 1px; rotate: 1.5deg; } }
+  @media (prefers-reduced-motion: reduce) { h1 i, h1 b, h1 span + span { animation: none; } }
+  hr { flex-shrink: 0; width: 120px; height: 2px; border: 0; background: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); margin: auto 0; }
+  p { margin-block: 0; top: 0; }
+  hr { animation: mihafohy 2.2s cubic-bezier(.3,.7,.3,1) .4s both; }
+  @keyframes mihafohy { from { width: 100vw; opacity: 0; filter: blur(3px); } to { width: 120px; opacity: 1; filter: blur(0); } }
+  @media (prefers-reduced-motion: reduce) { hr { animation: none; } }
 </style>
 </head>
 <body>
   <img src="sary.png" alt="Sary fandraisana" onerror="this.nextElementSibling.hidden=false;this.remove()">
   <div class="solo" hidden>Ny sarinao eto</div>
-  <a href="index.html"><h1><span aria-label="Tonga"><i style="animation-delay:0.00s">T</i><i style="animation-delay:0.12s">o</i><i style="animation-delay:0.24s">n</i><i style="animation-delay:0.36s">g</i><i style="animation-delay:0.48s">a</i></span><span>Soa</span></h1></a>
+  <a href="index.html"><h1><span aria-label="Tonga"><i style="animation-delay:0.20s, 1.80s, 1.20s">T</i><i style="animation-delay:0.42s, 1.98s, 1.35s">o</i><i style="animation-delay:0.64s, 2.16s, 1.50s">n</i><i style="animation-delay:0.86s, 2.34s, 1.65s">g</i><i style="animation-delay:1.08s, 2.52s, 1.80s">a</i></span><span>Soa</span></h1></a>
+  <hr>
   <p>Ny Baiboly sy Fihirana Adventiste mitandrina ny andro faha fito</p>
 </body>
 </html>

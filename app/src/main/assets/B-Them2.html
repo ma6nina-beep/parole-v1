@@ -232,8 +232,16 @@ body.edgeopen #edgebox{transform:none;opacity:1;pointer-events:auto}
 .zoomrow input{flex:1;min-width:0;accent-color:var(--accent);touch-action:pan-y}
 .zl{font:700 .8rem Nunito,system-ui,sans-serif;color:var(--mute)}
 .zl.zb{font-size:1.25rem}
-.chap .ctitle{font:600 1.2rem/1.25 Caveat,"Segoe Script",cursive;font-style:normal;color:var(--accent);text-align:center;margin-bottom:1.3rem}
-.chap .chead{justify-content:center;text-align:center;padding:.5rem 1.6rem .5rem;font-size:1.7rem;width:fit-content;max-width:100%;box-sizing:border-box;position:sticky;top:.4rem;z-index:2;background:color-mix(in srgb,var(--pg2) 85%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.12);margin:.6rem auto .8rem}
+.chap .ctitle{font:600 1.2rem/1.25 Caveat,"Segoe Script",cursive;font-style:normal;color:color-mix(in srgb,var(--vc) 72%,var(--ink));text-align:center;margin-bottom:1.3rem}
+.chap .chead{position:sticky;top:0;z-index:2;justify-content:space-between;margin:0 -.3rem .9rem;padding:1rem 1.1rem;background:none;color:var(--ink);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-radius:0 0 16px 16px;box-shadow:0 3px 10px rgba(0,0,0,.18);font-size:2rem}
+.chap .chead span{min-width:0;overflow-wrap:anywhere}
+.chap .chead{overflow:hidden}
+.chap .chead::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grad);opacity:.5}
+.chap .chead i{position:absolute;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);pointer-events:none;animation:bubble ease-in-out infinite alternate}
+.chap .chead :is(span,b){position:relative}
+@keyframes bubble{to{transform:translate(var(--x),var(--y)) scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.chap .chead i{animation:none}}
+.chap .chead b{flex:none;font:800 4.2rem/1 Nunito,system-ui,sans-serif}
 @keyframes chapIn{from{opacity:0;transform:translateY(20px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes hitFlash{from{background:color-mix(in srgb,var(--vc) 80%,transparent);box-shadow:0 0 0 .4rem color-mix(in srgb,var(--vc) 50%,transparent)}}
 .chap.chin{animation:chapIn .55s cubic-bezier(.2,.8,.3,1) both}
@@ -357,7 +365,7 @@ html,body{background:var(--tokobg);background-attachment:fixed}
 
 <div id="menu" hidden role="menu"><button type="button" data-m="del" role="menuitem" title="Suprimer" aria-label="Suprimer"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'/></svg></button><button type="button" data-m="min" role="menuitem" title="Hamihina" aria-label="Hamihina"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M6 8l6 6 6-6M5 20h14'/></svg></button><button type="button" data-m="note" role="menuitem" title="Note" aria-label="Note"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4'/></svg></button></div>
 
-<script> 
+<script>
 const bokyBaiboly = {
   "Genesisy": {
       "1": {
@@ -34684,7 +34692,7 @@ function hasData(name){ return !!byBook[actualName(name)]; }
 function drawBottom(){
   var h = "";
   if (mode === "search") {
-    h = "<div class='srch'><div class='ntitle'>Fikarohana</div><div class='srow'><input id='sq' type='search' placeholder='Karohy teny...' autocomplete='off' autocapitalize='off' enterkeyhint='search' aria-label='Fikarohana teny'><button type='button' id='sgo' class='sgo' aria-label='Karohy'><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='11' cy='11' r='6.5'/><path d='M16 16l4.5 4.5'/></svg></button></div><div id='sres' class='sres'></div></div>";
+    h = "<div class='srch'><div class='ntitle'>Fikarohana</div><div class='srow'><input id='sq' type='search' placeholder='Ny teny karohina ...' autocomplete='off' autocapitalize='off' enterkeyhint='search' aria-label='Fikarohana teny'><button type='button' id='sgo' class='sgo' aria-label='Karohy'><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='11' cy='11' r='6.5'/><path d='M16 16l4.5 4.5'/></svg></button></div><div id='sres' class='sres'></div></div>";
   } else if (mode === "notes") {
     h = "<div class='srch'><div class='ntitle'>Note</div><div id='nview' class='sres'></div></div>";
   } else if (mode === "pad") {
@@ -34728,7 +34736,7 @@ function runSearch(q){
   lastQ = q;
   var box = $("sres"); if (!box) return;
   var toks = sNorm(q).split(/\s+/).filter(function(x){ return x.length >= 2; });
-  if (!toks.length) { box.innerHTML = "<div class='nempty'>Soraty ny teny tadiavina (litera 2 farafahakeliny).</div>"; return; }
+  if (!toks.length) { box.innerHTML = "<div class='nempty'></div>"; return; }
   if (!sIdx) sIdx = verses.map(function(v){ return sNorm(v[3]); });
   var res = [], total = 0;
   for (var i = 0; i < verses.length; i++) {
@@ -34831,7 +34839,7 @@ function render(fresh, msg){
     var grp = acc.slice(i, j), last = grp[grp.length - 1];
     var isNew = grp.some(function(x){ return fresh.indexOf(x) >= 0; });
     var isPop = grp.some(function(x){ return popSet.indexOf(x) >= 0; });
-    var vcol = mixWhite(v.col || SW[0], 0.14), vink = lum(vcol) > 0.6 ? "#121B2B" : "#FFFFFF";
+    var vcol = mixWhite(bkCol(v[0]), 0.14), vink = lum(vcol) > 0.6 ? "#121B2B" : "#FFFFFF";
     var ref = esc(v.min ? shortBook(v[0]) : v[0]) + " " + v[1] + ":" + v[2] + (grp.length > 1 ? "-" + last[2] : "");
     var body = grp.length > 1
       ? "<p class='gtext'>" + grp.map(function(x){ return "<b class='vn'>" + x[2] + "</b> " + esc(x[3]); }).join(" ") + "</p>"
@@ -34969,6 +34977,7 @@ bottom.addEventListener("click", function(e){
   }
   if (t.hasAttribute("data-b")) {
     bk = actualName(t.getAttribute("data-b")); ch = va = vb = 0; bf = "";
+    totBk = ""; totToast(bk);
     bkin.value = bk; cvin.value = ""; mode = "pad"; shown = false;
     bkin.classList.remove("pop"); void bkin.offsetWidth; bkin.classList.add("pop"); save();
     drawBottom(); render();
@@ -35001,7 +35010,15 @@ function openMenu(el, x, y){
 }
 var chap = null;
 var chapView = null, chapbg = $("chapbg");
+var totBk = "";
+function totToast(b){
+  if (!b || b === totBk) return;
+  var n = Object.keys(bokyBaiboly[b] || {}).filter(function(k){ return +k > 0; }).length;
+  totBk = b;
+  if (n) toast("Misy toko " + n);
+}
 function setChap(x){
+  totToast(x.b);
   chapView = x;
   try { localStorage.setItem("baiboly-chap", x ? JSON.stringify(x) : ""); } catch (e) {}
 }
@@ -35014,13 +35031,16 @@ function renderChapter(){
   cs.sort(function(a, b){ return a - b; });
   return cs.map(function(c){ return renderOneChapter(cv.b, c); }).join("");
 }
+var BUBBLES = Array.apply(null, Array(22)).map(function(_, i){
+  return "<i aria-hidden='true' style='left:" + (i * 37 % 97) + "%;top:" + (i * 53 % 89) + "%;width:" + (5 + i * 7 % 11) + "px;--x:" + ((i % 2 ? 1 : -1) * (15 + i * 11 % 40)) + "px;--y:" + ((i % 3 ? -1 : 1) * (10 + i * 13 % 30)) + "px;animation-duration:" + (3 + i % 5) + "s;animation-delay:-" + (i % 7) + "s'></i>";
+}).join("");
 function renderOneChapter(b, c){
   var cv = {b: b, c: c, col: chapView.col};
   var full = (byBook[cv.b] || []).filter(function(x){ return x[0] === cv.b && x[1] === cv.c; });
-  var col = mixWhite(cv.col || SW[0], 0.14), ink = lum(col) > 0.6 ? "#121B2B" : "#FFFFFF";
+  var col = mixWhite(bkCol(cv.b), 0.14), ink = lum(col) > 0.6 ? "#121B2B" : "#FFFFFF";
   var t = bokyBaiboly[cv.b] && bokyBaiboly[cv.b][cv.c] && bokyBaiboly[cv.b][cv.c].title;
   return "<article class='chap' style='--vc:" + col + ";--vi:" + ink + "'>" +
-    "<div class='chead'><span>" + esc(cv.b) + " " + cv.c + "</span></div>" +
+    "<header class='chead'>" + BUBBLES + "<span>" + esc(cv.b) + "</span><b>" + cv.c + "</b></header>" +
     (t ? "<p class='ctitle'>" + esc(t) + "</p>" : "") +
     "<p class='ctext'>" + full.map(function(x){
       return "<span class='cv' data-c='" + cv.c + "' data-v='" + x[2] + "'><b class='vn'>" + x[2] + "</b> " + esc(x[3]) + "</span>";
@@ -35163,6 +35183,10 @@ try {
 
 var curV = null;
 var colN = 0;
+function bkCol(b){
+  var i = Math.max(0, Object.keys(bokyBaiboly).indexOf(b)), h = (210 + i * 137.508) % 360, l = [0.34, 0.45, 0.56][i % 3], a = 0.65 * Math.min(l, 1 - l);
+  return "#" + [0, 8, 4].map(function(n){ var k = (n + h / 30) % 12; return ("0" + Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16)).slice(-2); }).join("");
+}
 function copyV(v){ var c = v.slice(0, 4); c.g = 0; c.col = SW[(colN++) % SW.length]; return c; }
 function vkey(v){ return v[0] + "|" + v[1] + "|" + v[2]; }
 function vref(v){ return v[0] + " " + v[1] + ":" + v[2]; }
@@ -35433,7 +35457,7 @@ function drawNotes(){
   box.innerHTML = (keys.length ? keys.map(function(k, n){
     var a = k.split("|"), id = encodeURIComponent(k).replace(/'/g, "%27");
     return "<div class='ni' style='--i:" + Math.min(n, 10) + "' data-k='" + id + "'><p><button type='button' class='go' data-a='go'>" + esc(a[0] + " " + a[1] + ":" + a[2]) + "</button> " + esc(notes[k]) + "</p></div>";
-  }).join("") : "<div class='nempty'>Tsy mbola misy note.</div>");
+  }).join("") : "<div class='nempty'>Tsy misy note voarakitra.</div>");
 }
 $("edgenote").addEventListener("click", function(e){
   e.stopPropagation();

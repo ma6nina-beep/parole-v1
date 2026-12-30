@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Baiboly</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;700&family=Caveat:wght@600&family=Source+Serif+4:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;1,400&family=Nunito:wght@200;400;600;700&family=Poppins:wght@200;700&family=Caveat:wght@600;700&family=Source+Serif+4:wght@400;600;900&display=swap">
 <style>
 :root{--bg:#E6ECE2;--panel:#F5F8F2;--ink:#1D2B25;--mute:#5B6B62;--line:#C5D0C3;--accent:#4DA3F5;--accent-ink:#0B2545;--grad:linear-gradient(100deg,var(--accent) 0%,color-mix(in srgb,var(--accent) 66%,#fff) 28%,var(--accent) 52%,color-mix(in srgb,var(--accent) 66%,#fff) 78%,var(--accent) 100%);
 box-sizing:border-box;padding-top:0;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -127,7 +127,7 @@ button:hover{border-color:var(--accent)}
 @keyframes cvNudge{0%{transform:none}35%{transform:translateX(8px) scale(1.02)}70%{transform:translateX(-2px)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.cv.tap{animation:none}}
 #blist,#blist *{touch-action:pan-y}
-#blist .lhide{touch-action:none}
+#blist .lhide,#blist .ntitle{touch-action:none}
 .bottom.sm .bkbar{display:none}
 #blist.srmode{display:flex;flex-direction:column;overflow:hidden;padding:.6rem}
 .srch{display:flex;flex-direction:column;flex:1;min-height:0;gap:.5rem}
@@ -176,8 +176,6 @@ button:hover{border-color:var(--accent)}
 .top{position:relative;z-index:1}
 .bottom{z-index:2}
 .top .empty{background:var(--panel);border-radius:12px;padding:.8rem 1rem;text-align:center}
-.thead span{cursor:pointer;transition:background-color .15s}
-.thead span:active{background:color-mix(in srgb,var(--accent-ink) 14%,transparent)}
 .vn{color:color-mix(in srgb,var(--vc) 70%,var(--ink));font-size:.75em;font-weight:700;vertical-align:super;line-height:0}
 .bottom{transition:transform .34s cubic-bezier(.2,.8,.3,1),visibility 0s}
 .bottom.hide{transform:translateX(-50%) translateY(calc(100% + 3.4rem));visibility:hidden;transition:transform .34s cubic-bezier(.2,.8,.3,1),visibility 0s .34s}
@@ -196,6 +194,8 @@ body.edgeopen #edgebox{transform:none;opacity:1;pointer-events:auto}
 .edgeb:active{filter:brightness(.88);transform:scale(.94)}
 @media (prefers-reduced-motion:reduce){#edgebox{transition:none}}
 #botbtn{touch-action:none;cursor:grab}
+.bkbar,.ntitle{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.bkbar input{pointer-events:none}
 @keyframes swapIn{from{opacity:0;transform:perspective(200px) rotateY(-100deg) scale(.6)}to{opacity:1;transform:none}}
 #edgeset,#edgemin,#edgeclr,#edgebox #nopt button{animation:swapIn .38s cubic-bezier(.2,.8,.3,1.3) backwards}
 #edgemin,#edgebox #nopt [data-o=open]{animation-delay:.06s}
@@ -233,15 +233,15 @@ body.edgeopen #edgebox{transform:none;opacity:1;pointer-events:auto}
 .zl{font:700 .8rem Nunito,system-ui,sans-serif;color:var(--mute)}
 .zl.zb{font-size:1.25rem}
 .chap .ctitle{font:600 1.2rem/1.25 Caveat,"Segoe Script",cursive;font-style:normal;color:color-mix(in srgb,var(--vc) 72%,var(--ink));text-align:center;margin-bottom:1.3rem}
-.chap .chead{position:sticky;top:0;z-index:2;justify-content:space-between;margin:0 -.3rem .9rem;min-height:7rem;box-sizing:border-box;padding:1.2rem 1.1rem;background:none;color:var(--accent-ink);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-radius:0 0 16px 16px;box-shadow:0 3px 10px rgba(0,0,0,.18);font-size:2.2rem}
-.chap .chead span{min-width:0;overflow-wrap:anywhere}
+.chap .chead{position:sticky;top:0;z-index:2;justify-content:space-between;margin:0 -.3rem .9rem;min-height:7rem;box-sizing:border-box;padding:1.2rem 1.1rem;background:none;color:var(--vi);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-radius:0 0 16px 16px;box-shadow:0 3px 10px rgba(0,0,0,.18);font-size:2.2rem}
+.chap .chead span{min-width:0;align-self:flex-end;white-space:nowrap;flex:1;overflow:hidden;text-overflow:ellipsis;text-align:left;font-family:Poppins,system-ui,sans-serif;font-weight:700;font-size:1em;padding-right:.2rem}
 .chap .chead{overflow:hidden}
-.chap .chead::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grad)}
+.chap .chead::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--vc) 0%,color-mix(in srgb,var(--vc) 66%,#fff) 28%,var(--vc) 52%,color-mix(in srgb,var(--vc) 66%,#fff) 78%,var(--vc) 100%)}
 .chap .chead i{position:absolute;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);pointer-events:none;animation:bubble ease-in-out infinite alternate}
 .chap .chead :is(span,b){position:relative}
 @keyframes bubble{to{transform:translate(var(--x),var(--y)) scale(1.3)}}
 @media (prefers-reduced-motion:reduce){.chap .chead i{animation:none}}
-.chap .chead b{flex:none;font:800 4.5rem/1 Nunito,system-ui,sans-serif}
+.chap .chead b{flex:none;font:200 4.5rem/1 Poppins,system-ui,sans-serif}
 @keyframes chapIn{from{opacity:0;transform:translateY(20px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes hitFlash{from{background:color-mix(in srgb,var(--vc) 80%,transparent);box-shadow:0 0 0 .4rem color-mix(in srgb,var(--vc) 50%,transparent)}}
 .chap.chin{animation:chapIn .55s cubic-bezier(.2,.8,.3,1) both}
@@ -1307,21 +1307,23 @@ blist.addEventListener("click", function(e){
   openVerse(decodeURIComponent(r.getAttribute("data-k")));
 });
 function swStart(x, y, tgt){
-  if ((mode !== "books" && mode !== "search" && mode !== "pad" && mode !== "notes") || tgt.closest(".lhide, input, [data-k='hide']")) { sw = null; return; }
+  if ((mode !== "books" && mode !== "search" && mode !== "pad" && mode !== "notes") || tgt.closest(".lhide, input, .ntitle, [data-k='hide']")) { sw = null; return; }
   sw = {x: x, y: y};
 }
 function swEnd(x, y){
   if (!sw) return;
   var dx = x - sw.x, dy = y - sw.y; sw = null;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+  if (Math.abs(dx) > (mode === "search" ? 30 : 50) && Math.abs(dx) > (mode === "search" ? 1.1 : 1.5) * Math.abs(dy)) {
+    if (mode === "search") { mode = dx < 0 ? "books" : "notes"; drawBottom(); return; }
     if (mode === "pad") { if (dx > 0) { mode = "books"; drawBottom(); } else { mode = "notes"; drawBottom(); } return; }
     if (mode === "books") { mode = dx < 0 ? "pad" : "search"; drawBottom(); return; }
-    if (mode === "notes") { if (dx > 0) { mode = "pad"; drawBottom(); } return; }
+    if (mode === "notes") { mode = dx > 0 ? "pad" : "search"; drawBottom(); return; }
     if (dx < 0) { mode = "books"; drawBottom(); }
   }
 }
 blist.addEventListener("touchstart", function(e){ var t = e.touches[0]; swStart(t.clientX, t.clientY, e.target); }, {passive: true});
 blist.addEventListener("touchend", function(e){ var t = e.changedTouches[0]; swEnd(t.clientX, t.clientY); }, {passive: true});
+blist.addEventListener("touchmove", function(e){ if (mode === "search" && sw) { var t = e.touches[0]; if (Math.abs(t.clientX - sw.x) > 40 && Math.abs(t.clientX - sw.x) > 1.3 * Math.abs(t.clientY - sw.y)) swEnd(t.clientX, t.clientY); } }, {passive: true});
 blist.addEventListener("touchcancel", function(){ sw = null; }, {passive: true});
 blist.addEventListener("pointerdown", function(e){ if (e.pointerType === "mouse") swStart(e.clientX, e.clientY, e.target); });
 blist.addEventListener("pointerup", function(e){ if (e.pointerType === "mouse") swEnd(e.clientX, e.clientY); });
@@ -1583,7 +1585,7 @@ function renderOneChapter(b, c){
   var col = mixWhite(bkCol(cv.b), 0.14), ink = lum(col) > 0.6 ? "#121B2B" : "#FFFFFF";
   var t = bokyBaiboly[cv.b] && bokyBaiboly[cv.b][cv.c] && bokyBaiboly[cv.b][cv.c].title;
   return "<article class='chap' style='--vc:" + col + ";--vi:" + ink + "'>" +
-    "<header class='chead'>" + BUBBLES + "<span>" + esc(cv.b) + "</span><b>" + cv.c + "</b></header>" +
+    "<header class='chead'>" + BUBBLES + "<span style='--len:" + cv.b.length + "'>" + esc(cv.b) + "</span><b>" + cv.c + "</b></header>" +
     (t ? "<p class='ctitle'>" + esc(t) + "</p>" : "") +
     "<p class='ctext'>" + full.map(function(x){
       return "<span class='cv' data-c='" + cv.c + "' data-v='" + x[2] + "'><b class='vn'>" + x[2] + "</b> " + esc(x[3]) + "</span>";
@@ -1727,7 +1729,7 @@ try {
 var curV = null;
 var colN = 0;
 function bkCol(b){
-  var i = Math.max(0, Object.keys(bokyBaiboly).indexOf(b)), h = (210 + i * 137.508) % 360, l = [0.34, 0.45, 0.56][i % 3], a = 0.65 * Math.min(l, 1 - l);
+  var i = Math.max(0, Object.keys(bokyBaiboly).indexOf(b)), h = (210 + i * 137.508) % 360, l = h > 195 && h < 270 ? 0.62 : [0.34, 0.45, 0.56][i % 3], a = 0.65 * Math.min(l, 1 - l);
   return "#" + [0, 8, 4].map(function(n){ var k = (n + h / 30) % 12; return ("0" + Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16)).slice(-2); }).join("");
 }
 function copyV(v){ var c = v.slice(0, 4); c.g = 0; c.col = SW[(colN++) % SW.length]; return c; }
@@ -1884,8 +1886,8 @@ try {
 try { if (localStorage.getItem("baiboly-bothide") === "1") setBot(true); } catch (e) {}
 var pdrag = null;
 $("bottom").addEventListener("pointerdown", function(e){
-  if (!e.target.closest("[data-k='hide']")) return;
-  pdrag = {x: e.clientX, y: e.clientY, bx: bx, by: by, moved: 0};
+  if (!e.target.closest("[data-k='hide'], .bkbar, .ntitle")) return;
+  pdrag = {tap: !!e.target.closest("[data-k='hide']"), x: e.clientX, y: e.clientY, bx: bx, by: by, moved: 0};
   $("bottom").setPointerCapture(e.pointerId);
 });
 $("bottom").addEventListener("pointermove", function(e){
@@ -1903,8 +1905,8 @@ $("bottom").addEventListener("pointermove", function(e){
 });
 $("bottom").addEventListener("pointerup", function(){
   if (!pdrag) return;
-  var m = pdrag.moved >= 6; pdrag = null;
-  if (m) saveBotPos(); else setBot(true);
+  var d = pdrag, m = pdrag.moved >= 6; pdrag = null;
+  var tap = d.tap; if (m) saveBotPos(); else if (tap) setBot(true);
 });
 $("bottom").addEventListener("pointercancel", function(){ pdrag = null; });
 var outwrap = $("outwrap");
@@ -1953,9 +1955,6 @@ function endCardDrag(){
 }
 document.addEventListener("pointerup", endCardDrag);
 document.addEventListener("pointercancel", endCardDrag);
-document.querySelector(".thead").addEventListener("click", function(){
-  mode = "pad"; drawBottom(); cvin.focus();
-});
 function raiseBot(on){ $("bottom").style.zIndex = on ? 30 : ""; $("botbtn").style.zIndex = on ? 31 : ""; $("edgebox").style.zIndex = on ? 31 : ""; }
 document.addEventListener("pointerdown", function(e){
   if (e.target.closest("#bottom, #botbtn")) raiseBot(true);
